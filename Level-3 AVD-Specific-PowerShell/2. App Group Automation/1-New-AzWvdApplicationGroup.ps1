@@ -1,0 +1,1 @@
+Create app group - New-AzWvdApplicationGroup, New-AzWvdApplication
