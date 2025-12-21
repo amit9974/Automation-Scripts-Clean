@@ -43,9 +43,8 @@ while (-not (Test-Connection -ComputerName "8.8.8.8" -Quiet)) {
 }
 Write-Host "Internet Connection Restored..."
 
-
 # Checking AD User Status for W365 License Assignment
-$NewlyCreatedUser = "jack@abclife.com"
+$NewlyCreatedUser = "sk@abclife.com"
 # $CurrentDate = Get-Date
 
 # Loop until all new users appear in synced AD list
@@ -87,4 +86,3 @@ while ($true) {
         Start-Sleep -Seconds 10
     }
 }
-

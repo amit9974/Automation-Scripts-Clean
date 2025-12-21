@@ -26,5 +26,16 @@ $Courses.GetType()
 $Fruits.GetType()
 $Age.GetType()
 
+$ModuleInfo=@(
+    'Az.Accounts'
+    'Az.Compute'
+    'Az.VirtualDesktop'
+)
 
+#Update Variable Value
+$ModuleInfo
+$ModuleInfo[0] = 'AzureAutomation'
+$ModuleInfo[1]
 
+#Access Value of List
+$Fruits[1]

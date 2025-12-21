@@ -23,7 +23,7 @@ if (Test-Path $envFile) {
 }
 
 $ClientId     = $env:AZURE_CLIENT_ID
-$TenantId     = $env:AZURE_TENANT_ID
+$tenant_id     = $env:AZURE_TENANT_ID
 $ClientSecret = $env:AZURE_CLIENT_SECRET
 $subscription_id = "4632f4ee-298b-4e34-a8a6-98ba37108929"
 
@@ -51,18 +51,18 @@ $vmName       = "VM1-AzAuto"
 $vmSize       = "Standard_B2s"
 $adminUser    = "azureadmin"
 
-$adminPass = Read-Host "Enter a VM password" -AsSecureString
+
 
 # -------------------------------
 # CREATE RESOURCE GROUP
 # -------------------------------
 Write-Output "Creating Resource Group..."
 $newRG = New-AzResourceGroup -Name $rgName -Location $location -ErrorAction SilentlyContinue
-if ($newRG -ne ' '){
-    Write-Output "✅ Resource Group '$($new_Rg.ResourceGroupName)' Created Succesfully."
+if ($newRG){
+    Write-Output "✅ Resource Group '$($rgName)' already exists!"
 }
 else {
-    "Resource Group Not Created."
+    "Resource Group Created Succesfully.."
 }
 
 # -------------------------------
@@ -140,6 +140,7 @@ Write-Output "✅ NIC created."
 # CREATE VM CONFIGURATION
 # -------------------------------
 Write-Output "Preparing VM configuration..."
+$adminPass = Read-Host "Enter a VM password" -AsSecureString
 
 $vmConfig = New-AzVMConfig -VMName $vmName -VMSize $vmSize
 
@@ -167,9 +168,17 @@ Write-Output "✅ VM configuration ready."
 # -------------------------------
 Write-Output "Creating Virtual Machine..."
 
-New-AzVM `
+try {
+    New-AzVM `
     -ResourceGroupName $rgName `
     -Location $location `
     -VM $vmConfig
 
-Write-Output "🎉✅ VM deployment completed successfully!"
+    Write-Output "🎉✅ VM deployment completed successfully!"
+}
+catch {
+    Write-Host "Failed to create the Virtual Machine '$($_)' "
+}
+
+
+
